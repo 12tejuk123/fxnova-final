@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FxNova - Premium FX Trading</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: radial-gradient(circle at 50% 50%, #1a1a1a 0%, #000 100%);
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+        }
+
+        .cta-btn {
+            padding: 1rem 3rem;
+            background: var(--accent);
+            color: black;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1.2rem;
+            transition: all 0.3s;
+        }
+
+        .cta-btn:hover {
+            box-shadow: 0 0 30px var(--accent-glow);
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="hero">
+        <h1>FxNova</h1>
+        <p>The Future of Institutional FX Trading</p>
+        <a href="signup.html" class="cta-btn">Get Started</a>
+        <div class="mt-4">
+            <a href="login.html" style="color: var(--text-secondary); font-size: 0.9rem;">Already have an account?
+                Login</a>
+        </div>
+    </div>
+</body>
+
+</html>

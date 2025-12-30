@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Track Transfer - FxNova</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <style>
+        .track-container {
+            max-width: 600px;
+            margin: 4rem auto;
+            text-align: center;
+        }
+
+        .steps {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 3rem;
+            position: relative;
+        }
+
+        .steps::before {
+            content: '';
+            position: absolute;
+            top: 15px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: var(--border);
+            z-index: -1;
+        }
+
+        .step {
+            background: var(--bg-card);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            border: 1px solid var(--border);
+            color: var(--text-secondary);
+        }
+
+        .step.active {
+            background: var(--accent);
+            color: black;
+            border-color: var(--accent);
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container track-container">
+        <h1>Tracking Transfer</h1>
+        <p class="mt-4">Transaction ID: <strong id="txn-id" style="color: var(--accent)">...</strong></p>
+
+        <div class="card mt-4">
+            <h2 id="current-status">Initializing...</h2>
+            <div id="risk-alert" style="display: none; color: #ff4444; margin-top: 1rem;">
+                Risk Flag: <span id="risk-flag"></span>
+            </div>
+        </div>
+
+        <div class="steps">
+            <div id="step-processing" class="step">Processing</div>
+            <div id="step-sent" class="step">Sent</div>
+            <div id="step-received" class="step">Received</div>
+        </div>
+
+        <button onclick="window.location.href='dashboard.html'" class="btn-primary mt-4" style="width: auto;">Back to
+            Dashboard</button>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script>
+        const urlParams = new URLSearchParams(window.location.search);
+        const txnId = urlParams.get('id');
+        document.getElementById('txn-id').textContent = txnId;
+
+        async function pollStatus() {
+            try {
+                const res = await api.get(`/track/${txnId}`);
+                const { status, risk_flag } = res.data;
+
+                // Update Status Text
+                document.getElementById('current-status').textContent = status.toUpperCase();
+
+                // Update Steps
+                document.querySelectorAll('.step').forEach(el => el.classList.remove('active'));
+                if (status === 'processing') document.getElementById('step-processing').classList.add('active');
+                if (status === 'sent') {
+                    document.getElementById('step-processing').classList.add('active');
+                    document.getElementById('step-sent').classList.add('active');
+                }
+                if (status === 'received') {
+                    document.getElementById('step-processing').classList.add('active');
+                    document.getElementById('step-sent').classList.add('active');
+                    document.getElementById('step-received').classList.add('active');
+                    return; // Stop polling
+                }
+
+                // Show Risk
+                if (risk_flag !== 'normal') {
+                    document.getElementById('risk-alert').style.display = 'block';
+                    document.getElementById('risk-flag').textContent = risk_flag.toUpperCase();
+                }
+
+                setTimeout(pollStatus, 1000);
+            } catch (err) {
+                console.error(err);
+            }
+        }
+
+        pollStatus();
+    </script>
+</body>
+
+</html>

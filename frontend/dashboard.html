@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard - FxNova</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <style>
+        .dashboard-container {
+            display: grid;
+            grid-template-columns: 250px 1fr;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            background: var(--bg-secondary);
+            border-right: 1px solid var(--border);
+            padding: 2rem;
+        }
+
+        .main-content {
+            padding: 2rem;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .metric-card {
+            background: var(--bg-card);
+            padding: 1.5rem;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+        }
+
+        .metric-val {
+            font-size: 2rem;
+            font-weight: bold;
+            margin: 0.5rem 0;
+            color: var(--accent);
+        }
+
+        .badge {
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+        }
+
+        .badge-pending {
+            background: #FFB74D;
+            color: #000;
+        }
+
+        .badge-verified {
+            background: var(--accent);
+            color: #000;
+        }
+
+        .transfer-box {
+            margin-top: 2rem;
+            max-width: 500px;
+        }
+
+        .quote-result {
+            background: rgba(0, 230, 118, 0.05);
+            border: 1px solid var(--accent);
+            padding: 1rem;
+            margin-top: 1rem;
+            border-radius: 8px;
+            display: none;
+        }
+
+        .quote-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="dashboard-container">
+        <aside class="sidebar">
+            <h2 style="color: var(--accent);">FxNova</h2>
+            <nav style="margin-top: 2rem;">
+                <a href="#" style="display: block; margin-bottom: 1rem; color: #fff;">Overview</a>
+                <a href="#" style="display: block; margin-bottom: 1rem;">Transactions</a>
+                <a href="#" style="display: block; margin-bottom: 1rem;">Wallet</a>
+                <a href="#" onclick="logout()" style="color: #ff4444;">Logout</a>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <header class="header">
+                <h3>Welcome, <span id="user-email">User</span></h3>
+                <div>
+                    Status: <span id="kyc-badge" class="badge">Loading...</span>
+                    <!-- Hidden span for raw text access -->
+                    <span id="kyc-status" style="display:none"></span>
+                </div>
+            </header>
+
+            <div class="card-grid">
+                <div class="metric-card">
+                    <h4>Live Rate (USD/INR)</h4>
+                    <div id="usd-inr" class="metric-val">Loading...</div>
+                </div>
+                <div class="metric-card">
+                    <h4>Wallet Balance</h4>
+                    <div class="metric-val">₹10,000</div>
+                </div>
+            </div>
+
+            <div class="card metric-card transfer-box">
+                <h3>Quick Transfer</h3>
+                <div class="input-group" style="margin-top: 1rem;">
+                    <label>Amount (INR)</label>
+                    <input type="number" id="amount" placeholder="50000" oninput="getQuote()">
+                </div>
+
+                <div id="quote-result" class="quote-result">
+                    <div id="quote-summary"></div>
+                </div>
+
+                <button id="send-btn" class="btn-primary mt-4" onclick="sendMoney()">Send Money</button>
+            </div>
+        </main>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/dashboard.js"></script>
+</body>
+
+</html>
